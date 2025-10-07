@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Demon Slayer Web Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="intro">
+    <h1>Demon Slayer Demo</h1>
+    <p>You are a new Demon Slayer. Choose your character and begin your journey!</p>
+    <button onclick="showCharacterSelect()">Start</button>
+  </div>
+
+  <div id="character-select" style="display:none;">
+    <h2>Choose Your Character</h2>
+    <button onclick="selectCharacter('Tanjiro')">Tanjiro</button>
+    <button onclick="selectCharacter('Nezuko')">Nezuko</button>
+    <br/>
+    <input type="text" id="charName" placeholder="Your Name" />
+    <select id="charGender">
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+    </select>
+    <select id="breathingStyle">
+      <option>Water</option>
+      <option>Fire</option>
+      <option>Beast</option>
+    </select>
+    <button onclick="beginGame()">Begin!</button>
+  </div>
+
+  <div id="game" style="display:none;">
+    <div id="stats"></div>
+    <div id="battle-area">
+      <div id="enemy">
+        <span id="enemyName">Demon</span>
+        <div id="enemyHpBar"></div>
+      </div>
+      <button onclick="attack()">Attack</button>
+      <button onclick="specialAttack()">Special</button>
+    </div>
+    <div id="feedback"></div>
+    <button onclick="showInventory()">Inventory / Skills</button>
+  </div>
+
+  <div id="inventory" style="display:none;">
+    <h2>Inventory / Skills</h2>
+    <ul id="inventoryList"></ul>
+    <button onclick="closeInventory()">Close</button>
+  </div>
+
+  <audio id="bgm" src="assets/bgm.mp3" loop></audio>
+  <script src="game.js"></script>
+</body>
+</html>
